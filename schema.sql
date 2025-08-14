@@ -1,0 +1,38 @@
+
+CREATE TABLE IF NOT EXISTS urunler (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    shopify_id TEXT,
+    ad TEXT,
+    barkod TEXT,
+    stok INTEGER,
+    fiyat REAL
+);
+CREATE TABLE IF NOT EXISTS musteriler (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ad TEXT,
+    telefon TEXT,
+    email TEXT
+);
+CREATE TABLE IF NOT EXISTS satislar (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    musteri_id INTEGER,
+    urun_id INTEGER,
+    adet INTEGER,
+    odeme_tipi TEXT,
+    tutar REAL,
+    tarih TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS veresiyeler (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    musteri_id INTEGER,
+    tutar REAL,
+    odendi INTEGER DEFAULT 0,
+    tarih TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS iadeler (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    musteri_id INTEGER,
+    urun_id INTEGER,
+    adet INTEGER,
+    tarih TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
